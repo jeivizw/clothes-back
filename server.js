@@ -32,24 +32,19 @@ app.get('/health', (_, res) => res.json({ status: 'ok', timestamp: new Date().to
 app.use((req, res) => res.status(404).json({ error: `Rota ${req.path} não encontrada` }))
 
 // ── Start ─────────────────────────────────────────────────────
-app.listen(PORT, () => {
-    console.log(`🚀 B7Store API rodando em `)
-    console.log(`\n📋 Rotas públicas:`)
-    console.log(`   GET    /api/products`)
-    console.log(`   GET    /api/products/:id`)
-    console.log(`   GET    /api/products/slug/:slug`)
-    console.log(`   GET    /api/categories`)
-    console.log(`\n🔐 Rotas admin (requerem Bearer token):`)
-    console.log(`   POST   /api/admin/auth/login`)
-    console.log(`   POST   /api/admin/auth/logout`)
-    console.log(`   GET    /api/admin/auth/me`)
-    console.log(`   GET    /api/admin/products  (inclui inativos)`)
-    console.log(`   POST   /api/admin/products`)
-    console.log(`   PUT    /api/admin/products/:id`)
-    console.log(`   DELETE /api/admin/products/:id`)
-    console.log(`   PATCH  /api/admin/products/:id/toggle`)
-    console.log(`   GET    /api/admin/categories`)
-    console.log(`   POST   /api/admin/categories`)
-    console.log(`   PUT    /api/admin/categories/:id`)
-    console.log(`   DELETE /api/admin/categories/:id`)
-})
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`🚀 B7Store API rodando localmente na porta ${PORT}`)
+        console.log(`\n📋 Rotas públicas:`)
+        console.log(`   GET    /api/products`)
+        console.log(`   GET    /api/products/:id`)
+        console.log(`   GET    /api/products/slug/:slug`)
+        console.log(`   GET    /api/categories`)
+        console.log(`\n🔐 Rotas admin (requerem Bearer token):`)
+        console.log(`   POST   /api/admin/auth/login`)
+        console.log(`   POST   /api/admin/auth/logout`)
+        console.log(`   GET    /api/admin/auth/me`)
+    })
+}
+
+export default app;
